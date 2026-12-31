@@ -23,6 +23,7 @@ public static class Windows
     [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point point);
     [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr window, uint kind);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+    [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, uint flags);
     [DllImport("kernel32.dll")] static extern bool K32GetProcessMemoryInfo(IntPtr process, ref MemoryCounters counters, uint size);
 
     public static IntPtr FindVisible(uint processId)
@@ -40,6 +41,12 @@ public static class Windows
             return false;
         }, IntPtr.Zero);
         return found;
+    }
+
+    public static void MoveTo(IntPtr window, int x, int y)
+    {
+        const uint keepSizeOrderAndFocus = 0x0001 | 0x0004 | 0x0010;
+        SetWindowPos(window, IntPtr.Zero, x, y, 0, 0, keepSizeOrderAndFocus);
     }
 
     public static string ClientSize(IntPtr window)
