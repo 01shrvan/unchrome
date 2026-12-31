@@ -23,16 +23,20 @@ Median of 5 runs, range in brackets.
 
 Read once with two windows open, and it does not decide anything. Windows reports 27 MB of graphics memory for this app, so about 63 MB together. Gitify's login page was 143 MB together.
 
+## Processor use when idle
+
+Read once over 20 seconds: 2.5% of one core for this app, 2.1% for an empty GPUI window. So almost all of it comes from GPUI. Gitify was not measured for this.
+
 ## Limits of this result
 
 - The data is a built-in sample. Real requests, downloaded avatars and a tray icon will add memory.
 - Gitify was measured on its login page in the first test and was not measured again. Its notifications list needs an account.
 - Two rounds ran at the same time, with six windows open. In four of the 15 readings another window was in front. Those readings were among the highest, so they do not help the result.
-- After measuring, one label was changed: the bell's tooltip when read notifications are also fetched.
+- After the five rounds, a missing scrollbar and one label were fixed. One more round on the fixed version read 32, 41 and 33 MB, inside the ranges above. It is round 6 in the list of runs and is not part of the medians.
 - One PC: Windows 11, 1920 x 1080 at 125%.
 
 ## What was checked
 
-44 tests press the real buttons and keys on the drawn screen: load, open, mark as read, mark as done, unsubscribe, refused actions, filters, search, every shortcut, copying links, saved settings, and the empty and offline states.
+45 tests press the real buttons and keys on the drawn screen: load, open, mark as read, mark as done, unsubscribe, refused actions, filters, search, every shortcut, copying links, saved settings, and the empty and offline states.
 
 In the real window: marking 10 as done, scrolling, dragging the scrollbar, filters, search, both themes, Escape, closing, and settings after a restart. Opening a link in the browser was only checked in the tests.

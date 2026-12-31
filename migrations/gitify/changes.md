@@ -30,6 +30,7 @@ This list is the input for the converter. It covers the notifications, filters a
 | LegendList with sticky items | GPUI's `list`, plus a second copy of the header drawn on top | GPUI's list has no sticky items |
 | `ExitCollapse`, a CSS grid animation | An animation on opacity and maximum height | |
 | Rows of unknown height | An estimate of 48 px for rows that have not been drawn yet | GPUI's list drops its estimates the first time it is laid out, which made the scrollbar wrong on long lists. They are set again after that |
+| Scrollbars that follow the content | After drawing, the page is drawn once more if its length changed | GPUI only knows how long a page is once it has been drawn |
 | Pills that do not fit, measured with refs and `ResizeObserver` | `container_query`, with each pill's width worked out from its text | The width has to be known before drawing |
 | Primer components: button, checkbox, switch, segmented control, label, popover | Written by hand in `views/` | GPUI has no ready-made controls |
 | `<input>` | A text box of about 570 lines | GPUI has no text box. This one is adapted from its example |

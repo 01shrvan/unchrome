@@ -508,11 +508,25 @@ impl MainView {
         }
     }
 
-    fn scroll_with_key(&mut self, key: &str, cx: &mut Context<Self>) -> bool {
-        let target = match self.page {
+    fn scroll_target(&self) -> Scrollable {
+        match self.page {
             Page::Inbox => Scrollable::List(self.list.clone()),
             Page::Filters | Page::Settings => Scrollable::Page(self.page_scroll.clone()),
-        };
+        }
+    }
+
+    fn redraw_if_length_changes(&self, window: &mut Window, cx: &mut Context<Self>) {
+        let target = self.scroll_target();
+        let length = target.max_offset();
+        cx.defer_in(window, move |_, _, cx| {
+            if target.max_offset() != length {
+                cx.notify();
+            }
+        });
+    }
+
+    fn scroll_with_key(&mut self, key: &str, cx: &mut Context<Self>) -> bool {
+        let target = self.scroll_target();
         let page = target.viewport().size.height * 0.9;
         let offset = target.offset();
         let next = match key {
@@ -540,11 +554,9 @@ impl MainView {
         }
     }
 
-    pub(crate) fn estimate_heights(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn estimate_heights(&mut self) {
         let width = self.list.viewport_bounds().size.width;
-        if width == px(0.) {
-            cx.defer_in(window, |_, _, cx| cx.notify());
-        } else if width != self.list_width {
+        if width != self.list_width {
             self.list_width = width;
             self.list = self
                 .list
@@ -563,8 +575,9 @@ impl MainView {
 impl Render for MainView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = Theme::of(cx);
+        self.redraw_if_length_changes(window, cx);
         let page: AnyElement = match self.page {
-            Page::Inbox => self.inbox_page(window, cx),
+            Page::Inbox => self.inbox_page(cx),
             Page::Filters => self.filters_page(window, cx).into_any_element(),
             Page::Settings => self.settings_page(cx).into_any_element(),
         };

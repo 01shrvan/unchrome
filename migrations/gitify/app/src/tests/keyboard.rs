@@ -96,3 +96,13 @@ fn escape_closes_an_open_help_box(cx: &mut TestAppContext) {
     assert!(!screen.shows("help-Theme-text"));
     assert_eq!(screen.read(|view| view.page), Page::Settings);
 }
+
+#[gpui::test]
+fn pages_show_their_scrollbar_as_soon_as_they_open(cx: &mut TestAppContext) {
+    let mut screen = Screen::open(Scenario::Sample, cx);
+    assert!(screen.shows("scrollbar"));
+    screen.keys("s");
+    assert!(screen.shows("scrollbar"));
+    screen.keys("f");
+    assert!(screen.shows("scrollbar"));
+}
