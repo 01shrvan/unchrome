@@ -1,0 +1,16 @@
+state,round,startup_ms,private_working_set_mb,commit_mb,processes,uncovered,client_size
+sample,1,305,42.9,60.8,1,False,625x500
+sample,2,233,36.4,62.8,1,True,625x500
+sample,3,535,28.5,62.9,1,True,625x500
+sample,4,243,43.3,61.9,1,False,625x500
+sample,5,219,34.5,61,1,True,625x500
+many,1,183,35.2,61.5,1,True,625x500
+many,2,181,35.4,62.5,1,True,625x500
+many,3,197,27.3,61.7,1,True,625x500
+many,4,183,43.3,64.3,1,True,625x500
+many,5,155,39.2,61.4,1,True,625x500
+used,1,226,45.8,65.2,1,False,625x500
+used,2,232,34.4,65.4,1,True,625x500
+used,3,141,30.4,65.7,1,True,625x500
+used,4,217,42.7,63.9,1,False,625x500
+used,5,197,36.4,63.4,1,True,625x500

@@ -15,7 +15,7 @@ impl Render for Hint {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = Theme::of(cx);
         div().pt(px(4.)).pl(px(8.)).child(
-            div()
+            named("hint")
                 .flex()
                 .items_center()
                 .gap_2()

@@ -9,7 +9,7 @@ use crate::settings::GroupBy;
 use crate::theme::Theme;
 
 impl MainView {
-    pub(crate) fn inbox_page(&self, cx: &mut Context<Self>) -> AnyElement {
+    pub(crate) fn inbox_page(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let theme = Theme::of(cx);
         match self.status {
             Status::Loading => {
@@ -35,6 +35,7 @@ impl MainView {
                 .into_any_element();
         }
 
+        self.estimate_heights(window, cx);
         div()
             .relative()
             .size_full()

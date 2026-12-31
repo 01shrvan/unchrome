@@ -29,12 +29,14 @@ This list is the input for the converter. It covers the notifications, filters a
 | `document.addEventListener('keydown')` | One key handler on the outermost element | It only hears keys while something inside has focus, so focus goes back to the outer element after every action |
 | LegendList with sticky items | GPUI's `list`, plus a second copy of the header drawn on top | GPUI's list has no sticky items |
 | `ExitCollapse`, a CSS grid animation | An animation on opacity and maximum height | |
+| Rows of unknown height | An estimate of 48 px for rows that have not been drawn yet | GPUI's list drops its estimates the first time it is laid out, which made the scrollbar wrong on long lists. They are set again after that |
+| Pills that do not fit, measured with refs and `ResizeObserver` | `container_query`, with each pill's width worked out from its text | The width has to be known before drawing |
 | Primer components: button, checkbox, switch, segmented control, label, popover | Written by hand in `views/` | GPUI has no ready-made controls |
-| `<input>` | A 580 line text box | GPUI has no text box. This one is adapted from its example |
+| `<input>` | A text box of about 570 lines | GPUI has no text box. This one is adapted from its example |
 | Browser scrollbar and arrow, Page and Home keys | Written by hand | GPUI does not have them |
 | Browser Tab order | `.tab_index(0)` on every control, plus Tab and Shift+Tab bindings | |
 | Inline code in titles | One text run with a background colour behind the code | Separate elements could not be cut off with an ellipsis |
-| `date-fns` and the `relative-time` element | A 57 line file | |
+| `date-fns` and the `relative-time` element | One small file | |
 | `localStorage` | A JSON file, written to a draft first and then swapped in | A crash while saving cannot damage it |
 
 ## Different from Gitify
@@ -43,7 +45,7 @@ This list is the input for the converter. It covers the notifications, filters a
 - **Text** is drawn by Windows and not by Chrome, so letters look slightly different.
 - **Escape** minimises the window. Gitify hides to the tray, and GPUI has no tray icon.
 - **Theme** has System, Light and Dark. Gitify also has high contrast, colour-blind and dimmed themes, and a Glass design.
-- **Counts on the bell** always show unread notifications.
+- **Hidden pills** are listed with their meaning when you point at the "more" pill. Gitify shows the pills themselves.
 - **English only.**
 
 ## Not built

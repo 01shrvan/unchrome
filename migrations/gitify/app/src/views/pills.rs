@@ -148,7 +148,7 @@ impl Render for HiddenPills {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = Theme::of(cx);
         div().pt(px(4.)).pl(px(8.)).child(
-            div()
+            named("hidden-pills")
                 .flex()
                 .flex_col()
                 .gap_1()

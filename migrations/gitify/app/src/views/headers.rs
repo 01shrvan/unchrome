@@ -1,4 +1,4 @@
-use gpui::{Context, Div, SharedString, Stateful, div, prelude::*, px};
+use gpui::{Context, Div, Hsla, SharedString, Stateful, div, prelude::*, px};
 
 use super::controls::{avatar, counter, icon_button, named, pressable};
 use super::popups::hint;
@@ -52,7 +52,7 @@ impl MainView {
                 })),
             )
             .child(
-                rail()
+                rail(&group, theme.account)
                     .child(
                         rail_button(format!("{group}-issues"), "issue-opened", &group, &theme)
                             .tooltip(hint("My issues ↗", None))
@@ -131,7 +131,7 @@ impl MainView {
             )
             .when(!is_leaving, |header| {
                 header.child(
-                    rail()
+                    rail(&group, theme.repository)
                         .when(has_unread, |rail| {
                             rail.child(
                                 rail_button(format!("{group}-read"), "read", &group, &theme)
@@ -189,8 +189,9 @@ fn header_name(id: String, picture: &str, name: &str, size: f32, theme: &Theme) 
         .child(div().min_w_0().truncate().child(name.to_string()))
 }
 
-pub fn rail() -> Div {
+pub fn rail(group: &SharedString, fill: Hsla) -> Div {
     div()
+        .group_hover(group.clone(), move |style| style.bg(fill))
         .absolute()
         .top_0()
         .bottom_0()

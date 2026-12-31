@@ -145,7 +145,7 @@ fn headers_open_pages_and_fold(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
-fn right_click_and_ctrl_c_copy_the_link(cx: &mut TestAppContext) {
+fn right_click_copies_the_link(cx: &mut TestAppContext) {
     let link = "https://github.com/gitify-app/notifications-test/issues/123";
     let mut screen = Screen::open(Scenario::Sample, cx);
 
@@ -157,6 +157,22 @@ fn right_click_and_ctrl_c_copy_the_link(cx: &mut TestAppContext) {
 
     screen.wait(COPIED_TIME);
     assert!(!screen.shows("link-copied"));
+}
+
+#[gpui::test]
+fn ctrl_c_copies_the_link_of_the_focused_row(cx: &mut TestAppContext) {
+    let link = "https://github.com/gitify-app/notifications-test/issues/123";
+    let mut screen = Screen::open(Scenario::Sample, cx);
+
+    for _ in 0..30 {
+        screen.keys("tab ctrl-c");
+        if screen.shows("link-copied") {
+            break;
+        }
+    }
+    let copied = screen.cx.read_from_clipboard().and_then(|item| item.text());
+    assert_eq!(copied.as_deref(), Some(link));
+    assert_eq!(screen.shown().len(), 9);
 }
 
 #[gpui::test]
@@ -202,4 +218,29 @@ fn the_repository_header_sticks_while_scrolling(cx: &mut TestAppContext) {
         screen.read(|view| view.items[0].clone()),
         Item::Repository { name, .. } if name == "octo-org/project-02"
     ));
+}
+
+#[gpui::test]
+fn the_scrollbar_knows_the_length_of_a_long_list(cx: &mut TestAppContext) {
+    let mut screen = Screen::open(Scenario::Many, cx);
+    let length = screen.read(|view| f32::from(view.list.max_offset_for_scrollbar().y));
+    assert!((20_000. ..30_000.).contains(&length), "{length}");
+
+    screen.drag("scrollbar", 188.);
+    let first = screen.read(|view| view.list.logical_scroll_top().item_ix);
+    assert!((220..300).contains(&first), "{first}");
+}
+
+#[gpui::test]
+fn hovering_explains_buttons_and_hidden_pills(cx: &mut TestAppContext) {
+    let mut screen = Screen::open(Scenario::Sample, cx);
+    screen.hover("sidebar-refresh");
+    assert!(!screen.shows("hint"));
+    screen.wait(500);
+    assert!(screen.shows("hint"));
+
+    screen.hover("row-3-pill-kebab-horizontal");
+    screen.wait(500);
+    assert!(!screen.shows("hint"));
+    assert!(screen.shows("hidden-pills"));
 }

@@ -17,8 +17,11 @@ pub const NOW: i64 = 1_800_000_000;
 pub fn settings_path() -> PathBuf {
     static NEXT: AtomicUsize = AtomicUsize::new(0);
     let number = NEXT.fetch_add(1, Ordering::Relaxed);
-    let folder = std::env::temp_dir().join(format!("gitify-native-tests-{}", std::process::id()));
-    folder.join(format!("{number}")).join("settings.json")
+    let build = std::env::current_exe().unwrap();
+    build
+        .with_file_name("test-settings")
+        .join(format!("{}-{number}", std::process::id()))
+        .join("settings.json")
 }
 
 pub struct Screen<'a> {
@@ -71,6 +74,24 @@ impl<'a> Screen<'a> {
     pub fn press(&mut self, name: &'static str, button: MouseButton) {
         let position = self.bounds(name).center();
         self.press_at(position, button);
+    }
+
+    pub fn hover(&mut self, name: &'static str) {
+        let position = self.bounds(name).center();
+        self.cx
+            .simulate_mouse_move(position, None, Modifiers::none());
+        self.cx.run_until_parked();
+    }
+
+    pub fn drag(&mut self, name: &'static str, distance: f32) {
+        let start = self.bounds(name).center();
+        let end = point(start.x, start.y + px(distance));
+        let left = MouseButton::Left;
+        self.cx.simulate_mouse_move(start, None, Modifiers::none());
+        self.cx.simulate_mouse_down(start, left, Modifiers::none());
+        self.cx.simulate_mouse_move(end, left, Modifiers::none());
+        self.cx.simulate_mouse_up(end, left, Modifiers::none());
+        self.cx.run_until_parked();
     }
 
     pub fn click_empty_part(&mut self, name: &'static str) {

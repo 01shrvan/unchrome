@@ -1,7 +1,10 @@
 param(
   [Parameter(Mandatory)] [string]$App,
   [Parameter(Mandatory)] [string]$Results,
-  [int]$Rounds = 5,
+  [int]$FirstRound = 1,
+  [int]$LastRound = 5,
+  [int]$Top = 0,
+  [int]$UseSeconds = 60,
   [int]$SettleSeconds = 30
 )
 
@@ -18,12 +21,12 @@ function Open-State($state, $slot, $round) {
   $scenario = if ($state -eq 'sample') { 'sample' } else { 'many' }
   $process = Start-Process $App -ArgumentList $scenario -PassThru
   $window = Wait-Window $process
-  [Windows]::MoveTo($window.Handle, 640 * $slot, 60)
+  [Windows]::MoveTo($window.Handle, 640 * $slot, $Top)
   return @{ State = $state; Process = $process; Window = $window }
 }
 
 function Use-App($window) {
-  $finish = (Get-Date).AddSeconds(60)
+  $finish = (Get-Date).AddSeconds($UseSeconds)
   Start-Sleep -Seconds 1
   for ($count = 0; $count -lt 10; $count++) {
     [Control]::Click($window, 454, 55)
@@ -53,7 +56,7 @@ function Read-State($open, $round) {
   }
 }
 
-for ($round = 1; $round -le $Rounds; $round++) {
+for ($round = $FirstRound; $round -le $LastRound; $round++) {
   $opened = @()
   try {
     for ($slot = 0; $slot -lt $states.Count; $slot++) {

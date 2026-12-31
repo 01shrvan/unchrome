@@ -210,7 +210,7 @@ impl MainView {
             ),
         ];
 
-        rail().children(
+        rail(group, theme.hover).children(
             actions
                 .into_iter()
                 .filter(|(.., is_available)| *is_available)

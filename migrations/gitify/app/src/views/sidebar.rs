@@ -23,6 +23,12 @@ impl MainView {
     pub(crate) fn sidebar(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = Theme::of(cx);
         let unread = self.inbox.unread_count(&self.filters, &self.settings);
+        let shown = self.inbox.shown(&self.filters, &self.settings).count();
+        let count_label = if self.settings.fetch_read {
+            format!("{shown} notifications ↗")
+        } else {
+            format!("{unread} unread notifications ↗")
+        };
         let focused = self.settings.participating;
 
         let top = [
@@ -36,7 +42,7 @@ impl MainView {
             Entry {
                 id: "sidebar-notifications",
                 icon: "bell",
-                label: format!("{unread} unread notifications ↗").into(),
+                label: count_label.into(),
                 shortcut: Shortcut::Notifications,
                 is_primary: unread > 0,
             },

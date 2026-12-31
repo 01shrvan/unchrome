@@ -3,7 +3,8 @@ use std::time::Duration;
 use gpui::{
     AnyElement, App, ClipboardItem, Context, Entity, FocusHandle, Focusable, KeyBinding,
     KeyDownEvent, ListAlignment, ListOffset, ListState, MouseButton, MouseMoveEvent, MouseUpEvent,
-    ScrollHandle, SharedString, Subscription, Task, Window, actions, div, point, prelude::*, px,
+    Pixels, ScrollHandle, SharedString, Subscription, Task, Window, actions, div, point,
+    prelude::*, px,
 };
 
 use crate::filters::{Choice, Filters};
@@ -47,6 +48,7 @@ pub struct MainView {
     pub(crate) inbox: Inbox,
     pub(crate) items: Vec<Item>,
     pub(crate) list: ListState,
+    list_width: Pixels,
     pub(crate) page: Page,
     pub(crate) page_scroll: ScrollHandle,
     pub(crate) status: Status,
@@ -119,6 +121,7 @@ impl MainView {
             inbox: Inbox::default(),
             items: Vec::new(),
             list: ListState::new(0, ListAlignment::Top, px(200.)),
+            list_width: px(0.),
             page: Page::Inbox,
             page_scroll: ScrollHandle::new(),
             status: Status::Loading,
@@ -537,6 +540,19 @@ impl MainView {
         }
     }
 
+    pub(crate) fn estimate_heights(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let width = self.list.viewport_bounds().size.width;
+        if width == px(0.) {
+            cx.defer_in(window, |_, _, cx| cx.notify());
+        } else if width != self.list_width {
+            self.list_width = width;
+            self.list = self
+                .list
+                .clone()
+                .with_uniform_item_height(px(USUAL_ITEM_HEIGHT));
+        }
+    }
+
     fn mouse_up(&mut self, _: &MouseUpEvent, _: &mut Window, _: &mut Context<Self>) {
         if let Some(drag) = self.drag.take() {
             drag.finish();
@@ -548,7 +564,7 @@ impl Render for MainView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = Theme::of(cx);
         let page: AnyElement = match self.page {
-            Page::Inbox => self.inbox_page(cx),
+            Page::Inbox => self.inbox_page(window, cx),
             Page::Filters => self.filters_page(window, cx).into_any_element(),
             Page::Settings => self.settings_page(cx).into_any_element(),
         };
