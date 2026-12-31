@@ -29,12 +29,12 @@ Measured after the main test, to see what could be fixed. Median of 3 runs, priv
 - Opening the window adds about 160 MB. Window size makes no difference.
 - A bare DirectX device on the same graphics card adds about 12 MB, so the driver alone does not explain it.
 - The memory is spread over many blocks of 2 to 16 MB. What they hold is not known yet.
-- Bun and the loaded library account for about 54 MB. If the other 160 MB comes from GPUI, plain Rust with GPUI would still be over the limit. That is an estimate. It was not built or measured.
+- Bun and the loaded library account for about 54 MB. This report first estimated that plain Rust with GPUI would still be over the limit. The [second test](02-other-toolkits-result.md) measured it at 17 MB, so that estimate was wrong.
 
 ## Also found
 
 - With GPUIX 0.11.0 and Bun 1.3.2, a plain `bun build --compile` leaves out GPUIX's native file and the app fails to start. `native/scripts/build.ts` works around it.
-- The compiled app unpacks a 22 MB native file into the Temp folder and can leave it there. These test runs were force-closed, so a normal exit was not checked.
+- The compiled app unpacks a 22 MB native file into the Temp folder. Seven copies were left behind during these tests, but none during the second test. The cause is not known. All runs were force-closed, so a normal exit was not checked.
 
 ## Runs left out
 
