@@ -31,7 +31,7 @@ It is not a fully fair fight. Gitify was measured on its login page because nobo
 ## What did not
 
 - **Keeping React.** [GPUIX](https://github.com/remorses/gpuix) draws React components natively, so it was the first thing I tried. An empty window took 216 MB, about twice the whole of Gitify.
-- **Converting the whole app.** In Gitify, 73 of the 90 screen files also call React hooks, so the logic sits inside the screens. The converter leaves that logic out. One notification row needs more than 80 values that somebody has to fill in by hand, so the harder half of the work is still there.
+- **Converting the whole app.** In Gitify, 47 of the 90 screen files call React hooks for more than translated text, so about half the screens have app logic mixed in. The converter leaves that logic out. One notification row needs more than 80 values that somebody has to fill in by hand, so the harder half of the work is still there.
 
 ## What I would try next
 
