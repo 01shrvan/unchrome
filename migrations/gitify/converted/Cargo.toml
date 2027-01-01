@@ -1,0 +1,14 @@
+[package]
+name = "gitify-converted"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Gitify screens written by the unchrome converter"
+
+[dependencies]
+anyhow = "1"
+gpui = "=0.3.0"
+gpui_platform = "0.3"
+
+[profile.release]
+strip = true

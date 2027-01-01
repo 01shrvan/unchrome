@@ -1,0 +1,17 @@
+{
+  "themes": [
+    {
+      "name": "dark",
+      "mode": "dark",
+      "classes": [],
+      "attributes": { "data-color-mode": "dark", "data-light-theme": "light", "data-dark-theme": "dark" }
+    },
+    {
+      "name": "light",
+      "mode": "light",
+      "classes": [],
+      "attributes": { "data-color-mode": "light", "data-light-theme": "light", "data-dark-theme": "dark" }
+    }
+  ],
+  "window": { "width": 500, "height": 400 }
+}

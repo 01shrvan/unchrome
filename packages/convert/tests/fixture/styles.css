@@ -1,0 +1,33 @@
+@layer theme, base, components, utilities;
+@layer theme {
+  :root { --spacing: 0.25rem; --radius: 0.5rem; --background: oklch(1 0 0); --foreground: #0a0a0a; --primary: #171717; --muted: #737373; --border: #e5e5e5; }
+  .dark { --background: #0a0a0a; --foreground: #fafafa; --primary: #e5e5e5; --muted: #a1a1a1; --border: rgb(255 255 255 / 10%); }
+}
+@layer base {
+  * { margin: 0; padding: 0; border: 0 solid; border-color: var(--border); }
+  button { font: inherit; background-color: transparent; }
+  body { margin: 0; background-color: var(--background); color: var(--foreground); }
+}
+@layer utilities {
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .flex-col { flex-direction: column; }
+  .items-center { align-items: center; }
+  .gap-2 { gap: calc(var(--spacing) * 2); }
+  .p-4 { padding: calc(var(--spacing) * 4); }
+  .h-9 { height: calc(var(--spacing) * 9); }
+  .h-8 { height: calc(var(--spacing) * 8); }
+  .size-4 { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); }
+  .rounded-lg { border-radius: var(--radius); }
+  .border { border-style: solid; border-width: 1px; }
+  .bg-primary { background-color: var(--primary); }
+  .text-background { color: var(--background); }
+  .text-muted { color: var(--muted); }
+  .font-bold { font-weight: 700; }
+  .font-mono { font-family: Consolas, monospace; }
+  .opacity-50 { opacity: 50%; }
+  .opacity-0 { opacity: 0%; }
+  .hover\:bg-primary\/90 { &:hover { @media (hover: hover) { background-color: color-mix(in srgb, var(--primary) 90%, transparent); } } }
+  .group-hover\:opacity-100 { &:is(:where(.group):hover *) { @media (hover: hover) { opacity: 100%; } } }
+  .md\:hidden { @media (width >= 48rem) { display: none; } }
+}
