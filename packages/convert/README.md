@@ -1,5 +1,7 @@
 # The converter
 
+Part of a finished experiment. Work on it stopped on 1 January 2027, and the [main page](../../README.md) says why.
+
 Reads React screens and the app's own built stylesheet, and writes Rust that draws the same screens with [GPUI](https://www.gpui.rs).
 
 ```

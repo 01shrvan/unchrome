@@ -1,6 +1,6 @@
 # Gitify in Rust | every change made
 
-This list is the input for the converter. It covers the notifications, filters and settings screens in `app/`, rebuilt by hand from Gitify v8.4.0 with GPUI 0.3.0. Nothing here has been automated yet.
+This list was the starting point for the converter. It covers the notifications, filters and settings screens in `app/`, rebuilt by hand from Gitify v8.4.0 with GPUI 0.3.0. The converter in `packages/convert` now does part of the first table by itself.
 
 ## Could be converted by rule
 
